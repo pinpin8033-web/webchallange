@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Geleceği Aydınlat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════
+       CSS CUSTOM PROPERTIES / THEME VARS
+    ═══════════════════════════════════════ */
+    :root {
+      --clr-bg:         #f5f2ec;
+      --clr-bg-alt:     #edeae2;
+      --clr-surface:    #ffffff;
+      --clr-border:     #d8d3c8;
+      --clr-text:       #1a1714;
+      --clr-text-muted: #6b6560;
+      --clr-accent:     #c4502a;
+      --clr-accent-2:   #3d5a99;
+      --clr-card-bg:    #ffffff;
+      --clr-input-bg:   #faf9f6;
+
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --radius-sm:  6px;
+      --radius-md:  14px;
+      --radius-lg:  24px;
+
+      --shadow-sm:  0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md:  0 4px 20px rgba(0,0,0,.08);
+      --shadow-lg:  0 12px 40px rgba(0,0,0,.12);
+
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --clr-bg:         #111010;
+      --clr-bg-alt:     #1a1917;
+      --clr-surface:    #222120;
+      --clr-border:     #302e2b;
+      --clr-text:       #f0ece4;
+      --clr-text-muted: #8a857d;
+      --clr-accent:     #e06842;
+      --clr-accent-2:   #6b90d4;
+      --clr-card-bg:    #1e1d1b;
+      --clr-input-bg:   #1a1917;
+      --shadow-sm:  0 1px 3px rgba(0,0,0,.3);
+      --shadow-md:  0 4px 20px rgba(0,0,0,.4);
+      --shadow-lg:  0 12px 40px rgba(0,0,0,.5);
+    }
+
+    /* ═══════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      font-size: 1rem;
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ═══════════════════════════════════════
+       UTILITY CLASSES
+    ═══════════════════════════════════════ */
+    .container {
+      width: min(1200px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    .section { padding: 6rem 0; }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      border: 1px solid var(--clr-accent);
+      padding: .25rem .7rem;
+      border-radius: 100px;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+
+    /* ═══════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--clr-bg);
+      border-bottom: 1px solid var(--clr-border);
+      padding: 1rem 0;
+      transition: background var(--transition);
+    }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .navbar__logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: var(--clr-text);
+    }
+
+    .navbar__logo span { color: var(--clr-accent); }
+
+    .navbar__nav {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .navbar__nav a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--clr-text-muted);
+      transition: color var(--transition);
+    }
+
+    .navbar__nav a:hover { color: var(--clr-accent); }
+
+    .navbar__actions { display: flex; gap: .75rem; align-items: center; }
+
+    /* Theme Toggle Button */
+    .btn-theme {
+      background: none;
+      border: 1px solid var(--clr-border);
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--clr-text);
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+      flex-shrink: 0;
+    }
+
+    .btn-theme:hover { background: var(--clr-bg-alt); border-color: var(--clr-accent); }
+    .btn-theme:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 2px; }
+
+    .icon-sun, .icon-moon { transition: opacity var(--transition); }
+    [data-theme="light"] .icon-moon { display: none; }
+    [data-theme="dark"] .icon-sun { display: none; }
+
+    /* ═══════════════════════════════════════
+       BUTTON COMPONENT
+    ═══════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: .9rem;
+      letter-spacing: .01em;
+      padding: .65rem 1.4rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 3px; }
+
+    .btn--primary {
+      background: var(--clr-accent);
+      color: #fff;
+      border-color: var(--clr-accent);
+    }
+
+    .btn--primary:hover {
+      background: transparent;
+      color: var(--clr-accent);
+    }
+
+    .btn--outline {
+      background: transparent;
+      border-color: var(--clr-border);
+      color: var(--clr-text);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--clr-accent);
+      color: var(--clr-accent);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--clr-text-muted);
+      border-color: transparent;
+    }
+
+    .btn--ghost:hover { color: var(--clr-text); background: var(--clr-bg-alt); }
+
+    .btn--lg { padding: .9rem 2rem; font-size: 1rem; }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    .hero {
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, color-mix(in srgb, var(--clr-accent) 10%, transparent), transparent),
+        radial-gradient(ellipse 40% 60% at 20% 80%, color-mix(in srgb, var(--clr-accent-2) 8%, transparent), transparent);
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero__eyebrow {
+      font-family: var(--font-display);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__title em {
+      font-style: normal;
+      color: var(--clr-accent);
+      position: relative;
+    }
+
+    .hero__title em::after {
+      content: '';
+      position: absolute;
+      bottom: .05em;
+      left: 0;
+      right: 0;
+      height: .08em;
+      background: var(--clr-accent);
+      border-radius: 2px;
+      opacity: .4;
+    }
+
+    .hero__desc {
+      color: var(--clr-text-muted);
+      font-size: 1.05rem;
+      max-width: 44ch;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero__cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .hero__stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--clr-border);
+    }
+
+    .hero__stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--clr-accent);
+    }
+
+    .hero__stat-label {
+      font-size: .8rem;
+      color: var(--clr-text-muted);
+      font-weight: 500;
+    }
+
+    .hero__visual {
+      position: relative;
+    }
+
+    .hero__mockup {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      transform: perspective(1000px) rotateY(-8deg) rotateX(3deg);
+      transition: transform var(--transition);
+    }
+
+    .hero__mockup:hover {
+      transform: perspective(1000px) rotateY(-4deg) rotateX(1deg);
+    }
+
+    .mockup-bar {
+      display: flex;
+      gap: .4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .mockup-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    .mockup-dot:nth-child(1) { background: #ff5f57; }
+    .mockup-dot:nth-child(2) { background: #ffbd2e; }
+    .mockup-dot:nth-child(3) { background: #28ca41; }
+
+    .mockup-line {
+      height: 10px;
+      border-radius: 4px;
+      background: var(--clr-bg-alt);
+      margin-bottom: .6rem;
+      animation: shimmer 2.4s ease-in-out infinite;
+    }
+
+    .mockup-line:nth-child(2) { width: 80%; }
+    .mockup-line:nth-child(3) { width: 60%; animation-delay: .3s; }
+    .mockup-line:nth-child(4) { width: 90%; animation-delay: .6s; }
+    .mockup-line:nth-child(5) { width: 50%; animation-delay: .9s; }
+
+    .mockup-badge {
+      margin-top: 1.2rem;
+      display: inline-block;
+      background: color-mix(in srgb, var(--clr-accent) 15%, transparent);
+      color: var(--clr-accent);
+      font-family: var(--font-display);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      padding: .35rem .8rem;
+      border-radius: 100px;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: .5; }
+      50% { opacity: 1; }
+    }
+
+    /* ═══════════════════════════════════════
+       FEATURES SECTION
+    ═══════════════════════════════════════ */
+    .features { background: var(--clr-bg-alt); }
+
+    .features__header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .features__header p {
+      color: var(--clr-text-muted);
+      margin-top: .75rem;
+      font-size: 1.05rem;
+    }
+
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* CARD COMPONENT */
+    .card {
+      background: var(--clr-card-bg);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--clr-accent);
+    }
+
+    .card__icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--clr-accent) 12%, transparent);
+      color: var(--clr-accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.4rem;
+    }
+
+    .card__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: .5rem;
+    }
+
+    .card__desc {
+      color: var(--clr-text-muted);
+      font-size: .9rem;
+      line-height: 1.65;
+    }
+
+    /* ═══════════════════════════════════════
+       PRICING SECTION
+    ═══════════════════════════════════════ */
+    .pricing__header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .pricing__header p {
+      color: var(--clr-text-muted);
+      margin-top: .75rem;
+    }
+
+    .pricing__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--clr-card-bg);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 2.2rem 2rem;
+      transition: box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .pricing-card--featured {
+      border-color: var(--clr-accent);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pricing-card__badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--clr-accent);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      padding: .28rem .9rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .pricing-card__plan {
+      font-family: var(--font-display);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--clr-text-muted);
+      margin-bottom: .75rem;
+    }
+
+    .pricing-card__price {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+
+    .pricing-card__price sup {
+      font-size: 1.2rem;
+      vertical-align: top;
+      margin-top: .4rem;
+      font-weight: 600;
+    }
+
+    .pricing-card__period {
+      font-size: .82rem;
+      color: var(--clr-text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-card__divider {
+      border: none;
+      border-top: 1px solid var(--clr-border);
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-card__features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .pricing-card__features li {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: .9rem;
+      color: var(--clr-text-muted);
+      margin-bottom: .75rem;
+    }
+
+    .pricing-card__features li::before {
+      content: '✓';
+      color: var(--clr-accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════
+       ACCORDION (SSS) COMPONENT
+    ═══════════════════════════════════════ */
+    .accordion-section { background: var(--clr-bg-alt); }
+
+    .accordion-section__inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .accordion-section__aside p {
+      color: var(--clr-text-muted);
+      margin-top: .75rem;
+      font-size: .95rem;
+    }
+
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .accordion__item {
+      background: var(--clr-card-bg);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    .accordion__item.is-open {
+      border-color: var(--clr-accent);
+    }
+
+    .accordion__trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--clr-text);
+      transition: color var(--transition);
+    }
+
+    .accordion__trigger:focus-visible {
+      outline: 2px solid var(--clr-accent);
+      outline-offset: -2px;
+    }
+
+    .accordion__icon {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      border: 1.5px solid var(--clr-border);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+      font-size: .8rem;
+    }
+
+    .accordion__item.is-open .accordion__icon {
+      transform: rotate(45deg);
+      background: var(--clr-accent);
+      border-color: var(--clr-accent);
+      color: #fff;
+    }
+
+    .accordion__body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .28s ease;
+    }
+
+    .accordion__item.is-open .accordion__body {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion__body-inner {
+      overflow: hidden;
+      padding: 0 1.5rem;
+    }
+
+    .accordion__item.is-open .accordion__body-inner {
+      padding-bottom: 1.2rem;
+    }
+
+    .accordion__body p {
+      color: var(--clr-text-muted);
+      font-size: .92rem;
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════
+       CONTACT FORM SECTION
+    ═══════════════════════════════════════ */
+    .contact__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact__info p {
+      color: var(--clr-text-muted);
+      margin-top: .75rem;
+      line-height: 1.7;
+    }
+
+    .contact__detail {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 2rem;
+      color: var(--clr-text-muted);
+      font-size: .9rem;
+    }
+
+    .contact__detail strong { color: var(--clr-text); }
+
+    /* INPUT COMPONENT */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      font-family: var(--font-display);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      color: var(--clr-text);
+    }
+
+    .form-group label .req {
+      color: var(--clr-accent);
+      margin-left: .2rem;
+    }
+
+    .input {
+      background: var(--clr-input-bg);
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      padding: .7rem 1rem;
+      font-family: var(--font-body);
+      font-size: .92rem;
+      color: var(--clr-text);
+      width: 100%;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .input::placeholder { color: var(--clr-text-muted); opacity: .7; }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--clr-accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--clr-accent) 15%, transparent);
+    }
+
+    .input.is-error {
+      border-color: #e04040;
+      box-shadow: 0 0 0 3px rgba(224, 64, 64, .15);
+    }
+
+    .form-error {
+      font-size: .8rem;
+      color: #e04040;
+      display: none;
+    }
+
+    .form-error.is-visible { display: block; }
+
+    textarea.input {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-success {
+      display: none;
+      background: color-mix(in srgb, #28ca41 12%, transparent);
+      border: 1px solid #28ca41;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      color: #1a7a28;
+      font-size: .92rem;
+      margin-top: 1rem;
+    }
+
+    [data-theme="dark"] .form-success { color: #5de87a; }
+
+    .form-success.is-visible { display: block; }
+
+    /* ═══════════════════════════════════════
+       MODAL COMPONENT
+    ═══════════════════════════════════════ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      transform: scale(.96) translateY(10px);
+      transition: transform var(--transition);
+    }
+
+    .modal-backdrop.is-open .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal__title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .modal__close {
+      background: none;
+      border: 1px solid var(--clr-border);
+      border-radius: 50%;
+      width: 34px; height: 34px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--clr-text-muted);
+      transition: background var(--transition), color var(--transition);
+      flex-shrink: 0;
+    }
+
+    .modal__close:hover { background: var(--clr-bg-alt); color: var(--clr-text); }
+    .modal__close:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 2px; }
+
+    .modal__body p { color: var(--clr-text-muted); font-size: .95rem; line-height: 1.7; margin-bottom: 1.5rem; }
+
+    .modal__footer {
+      display: flex;
+      gap: .75rem;
+      justify-content: flex-end;
+      margin-top: 2rem;
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    .footer {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      padding: 2.5rem 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer__copy {
+      font-size: .85rem;
+      color: var(--clr-text-muted);
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer__links a {
+      font-size: .85rem;
+      color: var(--clr-text-muted);
+      transition: color var(--transition);
+    }
+
+    .footer__links a:hover { color: var(--clr-accent); }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    /* Tablet ≤1024 */
+    @media (max-width: 1024px) {
+      .features__grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing__grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing__grid .pricing-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 380px;
+        margin-inline: auto;
+        width: 100%;
+      }
+      .accordion-section__inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .navbar__nav { display: none; }
+    }
+
+    /* Mobile ≤640 */
+    @media (max-width: 640px) {
+      .section { padding: 3.5rem 0; }
+      .hero { padding: 2.5rem 0 2rem; }
+      .hero__inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero__visual { order: -1; }
+      .hero__mockup { transform: none; }
+      .hero__stats { gap: 1.2rem; flex-wrap: wrap; }
+      .features__grid { grid-template-columns: 1fr; }
+      .pricing__grid { grid-template-columns: 1fr; }
+      .pricing__grid .pricing-card:last-child { grid-column: auto; max-width: 100%; }
+      .contact__inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer__inner { flex-direction: column; text-align: center; }
+      .hero__cta { flex-direction: column; }
+      .hero__cta .btn { width: 100%; justify-content: center; }
+    }
+
+    /* ═══════════════════════════════════════
+       ANIMATION UTILITIES
+    ═══════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" aria-label="Ana gezinme">
+    <div class="container navbar__inner">
+      <a href="#" class="navbar__logo">Lumi<span>na</span></a>
+
+      <ul class="navbar__nav" role="list">
+        <li><a href="#features">Özellikler</a></li>
+        <li><a href="#pricing">Fiyatlar</a></li>
+        <li><a href="#faq">SSS</a></li>
+        <li><a href="#contact">İletişim</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <button
+          class="btn-theme"
+          id="themeToggle"
+          aria-label="Temayı değiştir"
+          title="Temayı değiştir"
+        >
+          <!-- Sun -->
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <!-- Moon -->
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button class="btn btn--outline" id="openModal">Demo İzle</button>
+        <a href="#contact" class="btn btn--primary">Ücretsiz Başla</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <header class="hero section" id="home">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="hero__eyebrow">🚀 Yeni nesil platform</p>
+        <h1 class="hero__title">
+          İşinizi <em>daha hızlı</em><br>büyütmenin yolu
+        </h1>
+        <p class="hero__desc">
+          Lumina ile ekibinizin üretkenliğini artırın, süreçlerinizi otomatikleştirin ve verilerinizden gerçek değer yaratın.
+        </p>
+        <div class="hero__cta">
+          <a href="#contact" class="btn btn--primary btn--lg">14 Gün Ücretsiz Dene</a>
+          <button class="btn btn--outline btn--lg" id="openModal2">Nasıl Çalışır?</button>
+        </div>
+        <div class="hero__stats">
+          <div>
+            <div class="hero__stat-num">12K+</div>
+            <div class="hero__stat-label">Aktif Kullanıcı</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">99.9%</div>
+            <div class="hero__stat-label">Uptime Garantisi</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">4.9★</div>
+            <div class="hero__stat-label">Kullanıcı Puanı</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__mockup" role="presentation">
+          <div class="mockup-bar" aria-hidden="true">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+          </div>
+          <div class="mockup-line" style="height:14px; width:55%; background: var(--clr-accent); opacity:.3; margin-bottom:1rem;"></div>
+          <div class="mockup-line"></div>
+          <div class="mockup-line"></div>
+          <div class="mockup-line"></div>
+          <div class="mockup-line"></div>
+          <div style="display:flex; gap:.6rem; margin-top:1.2rem;">
+            <div style="flex:1; height:60px; border-radius:8px; background:color-mix(in srgb,var(--clr-accent) 15%,transparent);"></div>
+            <div style="flex:1; height:60px; border-radius:8px; background:color-mix(in srgb,var(--clr-accent-2) 15%,transparent);"></div>
+            <div style="flex:1; height:60px; border-radius:8px; background:var(--clr-bg-alt);"></div>
+          </div>
+          <div class="mockup-badge">● Canlı • Az önce güncellendi</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── FEATURES ── -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="features__header reveal">
+        <span class="tag">Özellikler</span>
+        <h2 class="section-title">İhtiyacınız olan her şey,<br>tek platformda</h2>
+        <p>Karmaşık araçlara gerek yok. Lumina tüm iş akışınızı tek çatı altında toplar.</p>
+      </div>
+
+      <div class="features__grid">
+        <article class="card reveal" style="transition-delay:.05s">
+          <div class="card__icon" aria-hidden="true">⚡</div>
+          <h3 class="card__title">Yıldırım Hızında</h3>
+          <p class="card__desc">Saniyeler içinde sonuç alın. Gelişmiş önbellekleme ve CDN altyapısıyla dünya genelinde hız garantisi.</p>
+        </article>
+        <article class="card reveal" style="transition-delay:.1s">
+          <div class="card__icon" aria-hidden="true">🔒</div>
+          <h3 class="card__title">Kurumsal Güvenlik</h3>
+          <p class="card__desc">SOC 2 Type II sertifikalı. Uçtan uca şifreleme, SSO desteği ve denetim kayıtlarıyla verileriniz her zaman güvende.</p>
+        </article>
+        <article class="card reveal" style="transition-delay:.15s">
+          <div class="card__icon" aria-hidden="true">📊</div>
+          <h3 class="card__title">Gerçek Zamanlı Analitik</h3>
+          <p class="card__desc">Canlı dashboard'larla kararlarınızı veriye dayandırın. Özelleştirilebilir raporlar ve otomatik içgörüler.</p>
+        </article>
+        <article class="card reveal" style="transition-delay:.2s">
+          <div class="card__icon" aria-hidden="true">🤖</div>
+          <h3 class="card__title">Akıllı Otomasyon</h3>
+          <p class="card__desc">Tekrarlayan görevleri otomatikleştirin. Kod yazmadan güçlü iş akışları oluşturun.</p>
+        </article>
+        <article class="card reveal" style="transition-delay:.25s">
+          <div class="card__icon" aria-hidden="true">🌐</div>
+          <h3 class="card__title">200+ Entegrasyon</h3>
+          <p class="card__desc">Slack, Jira, Salesforce ve daha fazlasıyla tek tıkla bağlanın. Açık API ile her sisteme entegre edin.</p>
+        </article>
+        <article class="card reveal" style="transition-delay:.3s">
+          <div class="card__icon" aria-hidden="true">🎯</div>
+          <h3 class="card__title">Kişiselleştirilmiş Deneyim</h3>
+          <p class="card__desc">Her kullanıcı için özelleştirilmiş arayüz. Rol tabanlı izinler ve uyarlanabilir içerik sunumu.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING ── -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="pricing__header reveal">
+        <span class="tag">Fiyatlandırma</span>
+        <h2 class="section-title">Şeffaf, adil fiyatlar</h2>
+        <p>Gizli ücret yok. İstediğiniz zaman iptal edin.</p>
+      </div>
+
+      <div class="pricing__grid">
+        <!-- Starter -->
+        <div class="pricing-card reveal">
+          <p class="pricing-card__plan">Starter</p>
+          <div class="pricing-card__price"><sup>₺</sup>0</div>
+          <p class="pricing-card__period">Sonsuza kadar ücretsiz</p>
+          <hr class="pricing-card__divider">
+          <ul class="pricing-card__features">
+            <li>3 kullanıcıya kadar</li>
+            <li>5 GB depolama</li>
+            <li>Temel entegrasyonlar</li>
+            <li>E-posta desteği</li>
+          </ul>
+          <button class="btn btn--outline" style="width:100%;">Ücretsiz Başla</button>
+        </div>
+
+        <!-- Pro (featured) -->
+        <div class="pricing-card pricing-card--featured reveal" style="transition-delay:.1s">
+          <div class="pricing-card__badge">En Popüler</div>
+          <p class="pricing-card__plan">Pro</p>
+          <div class="pricing-card__price"><sup>₺</sup>299</div>
+          <p class="pricing-card__period">/ ay · yıllık faturalandırma</p>
+          <hr class="pricing-card__divider">
+          <ul class="pricing-card__features">
+            <li>25 kullanıcıya kadar</li>
+            <li>100 GB depolama</li>
+            <li>Tüm entegrasyonlar</li>
+            <li>Öncelikli destek</li>
+            <li>Gelişmiş analitik</li>
+            <li>Özel domain</li>
+          </ul>
+          <button class="btn btn--primary" style="width:100%;">14 Gün Ücretsiz Dene</button>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card reveal" style="transition-delay:.2s">
+          <p class="pricing-card__plan">Enterprise</p>
+          <div class="pricing-card__price" style="font-size:2rem;">Özel</div>
+          <p class="pricing-card__period">İhtiyacınıza göre fiyat</p>
+          <hr class="pricing-card__divider">
+          <ul class="pricing-card__features">
+            <li>Sınırsız kullanıcı</li>
+            <li>Sınırsız depolama</li>
+            <li>Özel SLA</li>
+            <li>7/24 telefon desteği</li>
+            <li>Özel entegrasyonlar</li>
+            <li>Yerinde kurulum</li>
+          </ul>
+          <button class="btn btn--outline" style="width:100%;" id="openModalEnterprise">Bize Ulaşın</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ACCORDION / SSS ── -->
+  <section class="accordion-section section" id="faq">
+    <div class="container accordion-section__inner">
+      <div class="accordion-section__aside reveal">
+        <span class="tag">SSS</span>
+        <h2 class="section-title">Aklınızdaki<br>sorular</h2>
+        <p>Merak ettiklerinizi bulamadıysanız bizimle iletişime geçin.</p>
+        <a href="#contact" class="btn btn--outline" style="margin-top:1.5rem; display:inline-flex;">Soruyu İlet</a>
+      </div>
+
+      <div class="accordion" role="list" id="accordion">
+        <div class="accordion__item" role="listitem">
+          <button class="accordion__trigger" aria-expanded="false" aria-controls="acc-body-1" id="acc-btn-1">
+            Ücretsiz deneme için kredi kartı gerekli mi?
+            <span class="accordion__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion__body" id="acc-body-1" role="region" aria-labelledby="acc-btn-1">
+            <div class="accordion__body-inner">
+              <p>Hayır. 14 günlük deneme süreniz boyunca hiçbir ödeme bilgisi girmenize gerek yoktur. Deneme bitiminde Pro'ya geçmek isterseniz o zaman ödeme bilgilerinizi eklersiniz.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion__item" role="listitem">
+          <button class="accordion__trigger" aria-expanded="false" aria-controls="acc-body-2" id="acc-btn-2">
+            Verilerimi istediğim zaman dışa aktarabilir miyim?
+            <span class="accordion__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion__body" id="acc-body-2" role="region" aria-labelledby="acc-btn-2">
+            <div class="accordion__body-inner">
+              <p>Evet, tüm verileriniz size aittir. CSV, JSON veya PDF formatında tek tıkla dışa aktarabilirsiniz. Aboneliğinizi iptal etseniz bile 30 gün boyunca verilerinize erişim sağlarız.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion__item" role="listitem">
+          <button class="accordion__trigger" aria-expanded="false" aria-controls="acc-body-3" id="acc-btn-3">
+            Mevcut araçlarımla entegre olabilir miyim?
+            <span class="accordion__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion__body" id="acc-body-3" role="region" aria-labelledby="acc-btn-3">
+            <div class="accordion__body-inner">
+              <p>200'den fazla native entegrasyon sunuyoruz. Listede olmayan araçlar için REST API'mizi ve Webhook desteğimizi kullanarak özel entegrasyonlar geliştirebilirsiniz.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion__item" role="listitem">
+          <button class="accordion__trigger" aria-expanded="false" aria-controls="acc-body-4" id="acc-btn-4">
+            Fatura planımı değiştirebilir miyim?
+            <span class="accordion__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion__body" id="acc-body-4" role="region" aria-labelledby="acc-btn-4">
+            <div class="accordion__body-inner">
+              <p>İstediğiniz zaman yükseltme veya düşürme yapabilirsiniz. Yükseltmelerde fark ücretlendirmesi anlık olur; düşürmelerde kalan süre bir sonraki fatura dönemine yansıtılır.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion__item" role="listitem">
+          <button class="accordion__trigger" aria-expanded="false" aria-controls="acc-body-5" id="acc-btn-5">
+            Türkçe destek alabilir miyim?
+            <span class="accordion__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion__body" id="acc-body-5" role="region" aria-labelledby="acc-btn-5">
+            <div class="accordion__body-inner">
+              <p>Tüm destek kanallarımız Türkçe hizmet vermektedir. E-posta, canlı sohbet ve Pro/Enterprise planlar için telefon desteği Türkçe olarak sunulmaktadır.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT FORM ── -->
+  <section class="section" id="contact">
+    <div class="container contact__inner">
+      <div class="contact__info reveal">
+        <span class="tag">İletişim</span>
+        <h2 class="section-title">Bir adım uzağınızdayız</h2>
+        <p>Sorularınız, özel fiyat talepleriniz veya demo isteğiniz için formu doldurun. 24 saat içinde geri döneceğiz.</p>
+        <div class="contact__detail">
+          <span>📧</span>
+          <span><strong>E-posta:</strong> merhaba@lumina.app</span>
+        </div>
+        <div class="contact__detail">
+          <span>📍</span>
+          <span><strong>Adres:</strong> Levent, İstanbul, TR</span>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.1s">
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+            <input
+              class="input"
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Adınızı giriniz"
+              autocomplete="name"
+              required
+              aria-required="true"
+              aria-describedby="name-error"
+            />
+            <span class="form-error" id="name-error" role="alert">Ad alanı boş bırakılamaz.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-posta Adresi <span class="req" aria-hidden="true">*</span></label>
+            <input
+              class="input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="ornek@email.com"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-describedby="email-error"
+            />
+            <span class="form-error" id="email-error" role="alert">Geçerli bir e-posta adresi giriniz.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Mesajınız</label>
+            <textarea
+              class="input"
+              id="message"
+              name="message"
+              placeholder="Nasıl yardımcı olabiliriz?"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg" style="width:100%;">
+            Mesajı Gönder
+          </button>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            ✓ Mesajınız alındı! En kısa sürede size döneceğiz.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© 2025 Lumina. Tüm hakları saklıdır.</p>
+      <ul class="footer__links" role="list">
+        <li><a href="#">Gizlilik</a></li>
+        <li><a href="#">Kullanım Şartları</a></li>
+        <li><a href="#">KVKK</a></li>
+        <li><a href="#contact">İletişim</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ── MODAL ── -->
+  <div
+    class="modal-backdrop"
+    id="modalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    tabindex="-1"
+  >
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modalTitle">Lumina Nasıl Çalışır?</h2>
+        <button class="modal__close" id="modalClose" aria-label="Modalı kapat">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 1l12 12M13 1L1 13"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p>Lumina, ekibinizin tüm araçlarını ve verilerini tek bir akıllı platform üzerinde birleştiren bir iş yönetim çözümüdür.</p>
+        <p>Kurulum 5 dakika sürer. Mevcut araçlarınızı bağlayın, ekibinizi davet edin ve hemen çalışmaya başlayın.</p>
+        <ol style="padding-left:1.2rem; color:var(--clr-text-muted); font-size:.92rem; line-height:2;">
+          <li>Ücretsiz hesap oluşturun</li>
+          <li>Entegrasyonlarınızı bağlayın</li>
+          <li>Ekibinizi davet edin</li>
+          <li>Üretkenliğinizi izleyin 🚀</li>
+        </ol>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" id="modalCloseAlt">Kapat</button>
+        <a href="#contact" class="btn btn--primary" id="modalCTA">Hemen Başla</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════ -->
+  <script>
+    // ── THEME TOGGLE ──
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+
+    const savedTheme = localStorage.getItem('lumina-theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+
+    themeBtn.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('lumina-theme', next);
+    });
+
+    // ── MODAL ──
+    const backdrop = document.getElementById('modalBackdrop');
+    const modalClose = document.getElementById('modalClose');
+    const modalCloseAlt = document.getElementById('modalCloseAlt');
+    const modalCTA = document.getElementById('modalCTA');
+
+    let previousFocus = null;
+
+    function openModal() {
+      previousFocus = document.activeElement;
+      backdrop.classList.add('is-open');
+      backdrop.focus();
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      backdrop.classList.remove('is-open');
+      document.body.style.overflow = '';
+      if (previousFocus) previousFocus.focus();
+    }
+
+    ['openModal', 'openModal2', 'openModalEnterprise'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', openModal);
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modalCloseAlt.addEventListener('click', closeModal);
+    modalCTA.addEventListener('click', closeModal);
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeModal();
+    });
+
+    // ── ACCORDION ──
+    const accordionItems = document.querySelectorAll('.accordion__item');
+
+    accordionItems.forEach(item => {
+      const trigger = item.querySelector('.accordion__trigger');
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+
+        // Close all
+        accordionItems.forEach(i => {
+          i.classList.remove('is-open');
+          i.querySelector('.accordion__trigger').setAttribute('aria-expanded', 'false');
+        });
+
+        // Toggle clicked
+        if (!isOpen) {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ── FORM VALIDATION ──
+    const form = document.getElementById('contactForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const nameError = document.getElementById('name-error');
+    const emailError = document.getElementById('email-error');
+    const formSuccess = document.getElementById('formSuccess');
+
+    function validateEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    }
+
+    function showError(input, errorEl) {
+      input.classList.add('is-error');
+      errorEl.classList.add('is-visible');
+    }
+
+    function clearError(input, errorEl) {
+      input.classList.remove('is-error');
+      errorEl.classList.remove('is-visible');
+    }
+
+    nameInput.addEventListener('input', () => {
+      if (nameInput.value.trim()) clearError(nameInput, nameError);
+    });
+
+    emailInput.addEventListener('input', () => {
+      if (validateEmail(emailInput.value.trim())) clearError(emailInput, emailError);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      if (!nameInput.value.trim()) {
+        showError(nameInput, nameError);
+        valid = false;
+      } else {
+        clearError(nameInput, nameError);
+      }
+
+      if (!validateEmail(emailInput.value.trim())) {
+        showError(emailInput, emailError);
+        valid = false;
+      } else {
+        clearError(emailInput, emailError);
+      }
+
+      if (valid) {
+        // Simulate submit
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Gönderiliyor…';
+        setTimeout(() => {
+          formSuccess.classList.add('is-visible');
+          form.reset();
+          btn.disabled = false;
+          btn.textContent = 'Mesajı Gönder';
+        }, 800);
+      }
+    });
+
+    // ── SCROLL REVEAL ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

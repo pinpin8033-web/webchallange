@@ -1,0 +1,4 @@
+﻿import { Card } from '../components/Card/Card';
+export const Features = () => (
+  <section className="features section" id="features"><div className="container"><div className="features__header reveal"><span className="tag">Özellikler</span><h2 className="section-title">İhtiyacınız olan her şey,<br />tek platformda</h2><p>Karmaşık araçlara gerek yok. Lumina tüm iş akışınızı tek çatı altında toplar.</p></div><div className="features__grid"><div className="reveal" style={{ transitionDelay: '.05s' }}><Card icon="⚡" title="Yıldırım Hızında" description="Saniyeler içinde sonuç alın." /></div><div className="reveal" style={{ transitionDelay: '.1s' }}><Card icon="🔒" title="Kurumsal Güvenlik" description="Verileriniz her zaman güvende." /></div><div className="reveal" style={{ transitionDelay: '.15s' }}><Card icon="📊" title="Analitik" description="Canlı dashboard'larla kararlarınızı alın." /></div></div></div></section>
+);
